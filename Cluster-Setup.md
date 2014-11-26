@@ -16,6 +16,14 @@ distribution, this is not a requirement.
 A single-node cluster can be sufficient, although running all of these components on one machine
 may require a reasonable amount of RAM.
 
+Future Requirements
+-------------------
+
+In the near future, Spark 1.2.0 will be required, once it is released and widely accessible.
+This is provided by, for example, CDH 5.3+.
+
+In the slightly less near future, Java 8 may be required.
+
 Cluster Setup
 =============
 
@@ -71,7 +79,7 @@ Configuring Kafka
 =================
 
 Oryx will use two Kafka topics for data transport. One carries input data to the batch and
-speed layer, and the other carries model updates from there on to the serving layer. The default
+Speed Layer, and the other carries model updates from there on to the Serving Layer. The default
 names of these topics are "OryxInput" and "OryxUpdate" respectively. They need to be
 created before Oryx is started. Each should have one partition. Replication factor can be any
 value, but 3 is recommended
@@ -122,7 +130,7 @@ that exist and will be accessible to the user running Oryx binaries.
 Copy this config file as `example.conf` to the same directory as binaries and script 
 on each machine.
 
-Run the batch layer with:
+Run the Batch Layer with:
 
 ```bash
 ./run.sh --layer-jar oryx-batch-2.0.0-SNAPSHOT.jar --conf example.conf

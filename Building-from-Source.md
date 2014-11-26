@@ -28,6 +28,11 @@ This will build the following binaries:
 
 ... where `x.y.z` is the current version string, like `2.0.0-SNAPSHOT`.
 
+Java 8
+------
+
+To configure the build to use Java 8, add `-Pjava1.8` to build and test commands here.
+
 Testing
 =======
 

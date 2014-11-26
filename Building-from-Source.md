@@ -3,9 +3,9 @@ Requirements
 
 Building from source requires:
 
-* [`git`](http://git-scm.com/), or an IDE that supports Git
-* [Apache Maven](http://maven.apache.org/) 3.2.1 or later
-* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (not just JRE) 7 or later
+- [`git`](http://git-scm.com/), or an IDE that supports Git
+- [Apache Maven](http://maven.apache.org/) 3.2.1 or later
+- [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (not just JRE) 7 or later
 
 Some or all of these may already be installed on your development machine.
 
@@ -22,9 +22,9 @@ mvn -DskipTests package
 
 This will build the following binaries:
 
-* Batch Layer: `oryx-batch/target/oryx-batch-x.y.z.jar`
-* Speed Layer: `oryx-speed/target/oryx-speed-x.y.z.jar`
-* Serving Layer: `oryx-serving/target/oryx-serving-x.y.z.jar`
+- Batch Layer: `oryx-batch/target/oryx-batch-x.y.z.jar`
+- Speed Layer: `oryx-speed/target/oryx-speed-x.y.z.jar`
+- Serving Layer: `oryx-serving/target/oryx-serving-x.y.z.jar`
 
 ... where `x.y.z` is the current version string, like `2.0.0-SNAPSHOT`.
 

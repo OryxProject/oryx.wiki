@@ -11,11 +11,17 @@ In each case, creating a custom Batch, Speed or Serving Layer app amounts to imp
 one Java interface or Scala trait. These interfaces/traits are found in the `oryx-api` module
 within the project.
 
-|         | Java                                                   | Scala                                                       | 
-| -------:|:------------------------------------------------------ |:----------------------------------------------------------- | 
-| Batch   | `com.cloudera.oryx.lambda.BatchLayerUpdate`            | `com.cloudera.oryx.lambda.ScalaBatchLayerUpdate`            |
-| Speed   | `com.cloudera.oryx.lambda.speed.SpeedModelManager`     | `com.cloudera.oryx.lambda.speed.ScalaSpeedModelManager`     |
-| Serving | `com.cloudera.oryx.lambda.serving.ServingModelManager` | `com.cloudera.oryx.lambda.serving.ScalaServingModelManager` |
+|         | Java                                                   |
+| -------:|:------------------------------------------------------ |
+| Batch   | `com.cloudera.oryx.lambda.BatchLayerUpdate`            |
+| Speed   | `com.cloudera.oryx.lambda.speed.SpeedModelManager`     |
+| Serving | `com.cloudera.oryx.lambda.serving.ServingModelManager` |
+
+|         | Scala                                                       | 
+| -------:|:----------------------------------------------------------- | 
+| Batch   | `com.cloudera.oryx.lambda.ScalaBatchLayerUpdate`            |
+| Speed   | `com.cloudera.oryx.lambda.speed.ScalaSpeedModelManager`     |
+| Serving | `com.cloudera.oryx.lambda.serving.ScalaServingModelManager` |
 
 Building an App
 ===============
@@ -25,7 +31,7 @@ To access these interfaces/traits in your application, add a dependency on
 
 In Maven, this would mean adding a dependency like:
 
-```
+```XML
 <dependencies>
   <dependency>
     <groupId>com.cloudera.oryx</groupId>

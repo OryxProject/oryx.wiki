@@ -42,17 +42,20 @@ Verifying Kafka (Optional)
 
 To quickly verify that Kafka and ZK are running correctly:
 
-```
-kafka-topics --create --zookeeper your-zk:2181/kafka --replication-factor 1 --partitions 1 --topic test
-kafka-console-consumer --zookeeper your-zk:2181/kafka --topic test --from-beginning
+```bash
+kafka-topics --create --zookeeper your-zk:2181/kafka \
+  --replication-factor 1 --partitions 1 --topic test
+kafka-console-consumer --zookeeper your-zk:2181/kafka \
+  --topic test --from-beginning
 ```
 _If using the CLABS parcel, ignore a warning about being denied permission to create a 
 logs directory. It is a known issue in 1.0.0._
 
 In another console, take any text file (here `data.csv`) and send it to the topic:
 
-```
-cat data.csv | kafka-console-producer --broker-list your-kafka-broker:9092 --topic test 
+```bash
+cat data.csv | kafka-console-producer \
+  --broker-list your-kafka-broker:9092 --topic test 
 ```
 
 You should see the contents of the text file echoed onto the other consumer's console soon thereafter.
@@ -60,7 +63,7 @@ You should see the contents of the text file echoed onto the other consumer's co
 Delete the test topic when done.
  _Note: this won't work until Kafka 0.8.2, and a CLABS distribution later than 1.0.0._
 
-```
+```bash
 kafka-topics --delete --zookeeper your-zk:2181/kafka --topic test
 ```
 
@@ -73,10 +76,30 @@ names of these topics are "OryxInput" and "OryxUpdate" respectively. They need t
 created before Oryx is started. Each should have one partition. Replication factor can be any
 value, but 3 is recommended
 
+```bash
+kafka-topics --create --zookeeper your-zk:2181/kafka \
+  --replication-factor 3 --partitions 1 --topic OryxInput
+...
+Created topic "OryxInput".
+
+kafka-topics --create --zookeeper your-zk:2181/kafka \
+  --replication-factor 3 --partitions 1 --topic OryxUpdate
+...
+Created topic "OryxUpdate".
 ```
-kafka-topics --create --zookeeper your-zk:2181/kafka --replication-factor 3 --partitions 1 --topic OryxInput
-kafka-topics --create --zookeeper your-zk:2181/kafka --replication-factor 3 --partitions 1 --topic OryxUpdate
+
+You may need to configure the retention time for one or both topics. In particular,
+it's typically important to limit the retention time for the update topic, since the Speed
+and Serving Layer read the entire topic from the start on startup to catch up. Setting it
+to twice the Batch Layer update interval is a good start. For example, to set it to 2 days
+(2 * 24 * 60 * 60 * 1000 = 172800000 ms):
+
+```bash
+kafka-topics --zookeeper your-zk:2181/kafka --alter --topic OryxUpdate \ 
+  --config retention.ms=172800000
 ```
+
+This is not as important for the input topic, which is not re-read from the beginning.
 
 Running Oryx
 ============
@@ -101,7 +124,7 @@ on each machine.
 
 Run the batch layer with:
 
-```
+```bash
 ./run.sh --layer-jar oryx-batch-2.0.0-SNAPSHOT.jar --conf example.conf
 ```
 

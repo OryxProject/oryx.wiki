@@ -1,7 +1,16 @@
+Javadoc
+=======
+
 See project [javadoc](http://oryxproject.github.io/oryx/apidocs/index.html).
 
+Bundled Serving Layer Apps
+==========================
+
+Oryx bundles several end-to-end applications, including a Serving Layer with REST endpoints.
+The bundled app endpoints are:
+
 Collaborative filtering / Recommendation
-========================================
+----------------------------------------
 
 * [`/recommend`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/als/Recommend.html)
 * [`/recommendToMany`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/als/RecommendToMany.html)
@@ -21,12 +30,14 @@ Collaborative filtering / Recommendation
 * [`/ingest`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/als/Ingest.html)
 
 Classification / Regression
-===========================
+---------------------------
 
-Coming soon.
+* [`/classify`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/Classify.html)
+* [`/classificationDistribution`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/ClassificationDistribution.html)
+* [`/train`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/Train.html)
 
 Clustering
-==========
+----------
 
 * [`/assign`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/kmeans/Assign.html)
 * [`/distanceToNearest`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/kmeans/DistanceToNearest.html)

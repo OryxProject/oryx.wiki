@@ -1,28 +1,20 @@
 Requirements
 ============
 
-- Java 7 or later (JRE only is required)
+- Java 7 or later (JRE only is required) (_In the near future, Java 8 may be required_)
 - A Hadoop cluster running the following components:
     - Apache Hadoop 2.5.0 or later
     - Apache Zookeeper 3.4.5 or later
     - Apache Kafka 0.8.1.1 or later
-    - Apache Spark 1.1.0 or later
+    - Apache Spark 1.2.0 or later
     
 [CDH](http://www.cloudera.com/content/cloudera/en/products-and-services/cdh.html) 
-5.2.0 and later meet these requirements, although any Hadoop distribution with these
-components should work fine. While the rest of the instructions will refer to a CDH 5.2.0+ 
+5.3.0 and later meet these requirements, although any Hadoop distribution with these
+components should work fine. While the rest of the instructions will refer to a CDH 5.3.0+ 
 distribution, this is not a requirement.
     
 A single-node cluster can be sufficient, although running all of these components on one machine
 may require a reasonable amount of RAM.
-
-Future Requirements
--------------------
-
-In the near future, Spark 1.2.0 will be required, once it is released and widely accessible.
-This is provided by, for example, CDH 5.3+.
-
-In the slightly less near future, Java 8 may be required.
 
 Cluster Setup
 =============
@@ -40,10 +32,18 @@ Note that for CDH, Kafka is available as a "CLABS 1.0.0" parcel from
 
 Determine the (possibly several) Kafka brokers that are configured in the cluster, under Instances,
 and note their hosts and port. The port is typically 9092. Same for the Zookeeper servers; the default
-port here is 2181. Default ports will be used in subsequent examples. 
-Also note whether your Zookeeper instance is using a chroot path. 
+port here is 2181. Default ports will be used in subsequent examples.
+ 
+Where a Kafka broker or Zookeeper server is called for, you can and should specify a comma-separated
+list of `host:port` pairs where there are multiple hosts. Example: `your-zk-1:2181,your-zk-2:2181`.
+ 
+Also note whether your Zookeeper instance is using a chroot path. This is simply a path suffixed
+to the `host:port`, like `your-zk:2181/your-chroot`.
 For example in CDH, Kafka uses a `/kafka` chroot, and subsequent examples will
 use this chroot. You can omit this if you are not using a chroot.
+
+Note: if you have multiple Zookeeper servers, and a chroot, only add the chroot once, at
+the end: `your-zk-1:2181,your-zk-2:2181/kafka`
 
 Verifying Kafka (Optional)
 ==========================

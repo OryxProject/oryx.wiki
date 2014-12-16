@@ -31,7 +31,15 @@ This will build the following binaries:
 Java 8
 ------
 
-To configure the build to use Java 8, add `-Pjava1.8` to build and test commands here.
+To configure the build to use Java 8, add `-Pjava8` to build and test commands here.
+
+Platform Only
+-------------
+
+The default build includes end-to-end ML applications based on Spark MLlib and other
+libraries. To build only the lambda tier and ML tier, for use with your own app, disable
+the `app-tier` profile: `-P!app-tier`. Note that in `bash`, `!` is reserved, so you may
+need to add `-P\!app-tier`.
 
 Testing
 =======

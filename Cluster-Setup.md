@@ -109,33 +109,4 @@ kafka-topics --zookeeper your-zk:2181/kafka --alter --topic OryxUpdate \
 
 This is not as important for the input topic, which is not re-read from the beginning.
 
-Running Oryx
-============
-
-_This is a temporary, manual process for distributing and running the binaries._
-
-Build (see [[Building-from-Source]]) or otherwise obtain binaries for the Oryx Batch, Speed 
-and Serving Layer. Copy them to machines that are part of the Hadoop cluster. 
-They may be deployed on different machines, or on one for purposes of testing. 
-The Speed and Batch Layers should run on at most one machine, each. The Serving Layer 
-can run on many.
-
-Copy the scripts in `bin/` to the same directory as the binary on each machine.
-
-Create a configuration file for your application. You may start with the example in 
-[conf/als-example.conf](/OryxProject/oryx/blob/master/conf/als-example.conf). Modify 
-host names, ports and directories. In particular, choose data and model directories on HDFS
-that exist and will be accessible to the user running Oryx binaries.
-
-Copy this config file as `example.conf` to the same directory as binaries and script 
-on each machine.
-
-Run the Batch Layer with:
-
-```bash
-./run.sh --layer-jar oryx-batch-2.0.0-SNAPSHOT.jar --conf example.conf
-```
-
-Likewise for the Speed and Serving Layers.
-
-_(More coming soon.)_
+Continue to [[Running-Oryx]] to start the servers, and run an example.

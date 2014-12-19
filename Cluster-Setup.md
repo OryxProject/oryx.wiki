@@ -68,8 +68,8 @@ cat data.csv | kafka-console-producer \
 
 You should see the contents of the text file echoed onto the other consumer's console soon thereafter.
 
-Delete the test topic when done.
- _Note: this won't work until Kafka 0.8.2, and a CLABS distribution later than 1.0.0._
+Delete the test topic when done. 
+_Note: this won't work until Kafka 0.8.2, and a CLABS distribution later than 1.0.0._
 
 ```bash
 kafka-topics --delete --zookeeper your-zk:2181/kafka --topic test
@@ -89,7 +89,9 @@ kafka-topics --create --zookeeper your-zk:2181/kafka \
   --replication-factor 3 --partitions 1 --topic OryxInput
 ...
 Created topic "OryxInput".
+```
 
+```bash
 kafka-topics --create --zookeeper your-zk:2181/kafka \
   --replication-factor 3 --partitions 1 --topic OryxUpdate
 ...

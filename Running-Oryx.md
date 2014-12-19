@@ -55,7 +55,10 @@ named `OryxInput` and `OryxUpdate` by default.
 Push the input to a Serving Layer, with a local command line tool like `curl`:
 
 ```bash
-wget --post-file data.csv --header "Content-Type: text/csv" http://your-serving-layer:8080/ingest
+wget --post-file data.csv \
+  --output-document - \
+  --header "Content-Type: text/csv" \
+  http://your-serving-layer:8080/ingest
 ```
 
 If you are tailing the input topic, you should see a large amount of CSV data flow to the topic:
@@ -112,12 +115,14 @@ data files in a subdirectory of `hdfs:///user/example/Oryx/model/`. For example,
 The `X/` and `Y/` subdirectories next to it contain feature vectors, like:
 
 ```
-[56,[0.5746282834154238,-0.08896614131333057,-0.029456222765775263,0.6039821219690552,
-  0.1497901814774658,-0.018654312114339863,-0.37342063488340266,-0.2370768843521807,
-  1.148260034028485,1.0645643656769153]]
-[168,[0.8722769882777296,0.4370416943031704,0.27402044461549885,-0.031252701117490456,
-  -0.7241385753098256,0.026079081002582338,0.42050973702065714,0.27766923396205817,
-    0.6241033215856671,-0.48530795198811266]]
+[56,[0.5746282834154238,-0.08896614131333057,-0.029456222765775263,
+  0.6039821219690552,0.1497901814774658,-0.018654312114339863,
+  -0.37342063488340266,-0.2370768843521807,1.148260034028485,
+  1.0645643656769153]]
+[168,[0.8722769882777296,0.4370416943031704,0.27402044461549885,
+  -0.031252701117490456,-0.7241385753098256,0.026079081002582338,
+  0.42050973702065714,0.27766923396205817,0.6241033215856671,
+  -0.48530795198811266]]
 ...
 ```
 
@@ -128,7 +133,9 @@ The Serving Layer will pick this up soon thereafter, and the `/ready` endpoint w
 status `200 OK`:
 
 ```bash
-wget --quiet --output-document - --server-response http://your-serving-layer:8080/ready 
+wget --quiet --output-document - \
+  --server-response \
+  http://your-serving-layer:8080/ready 
 ...
   HTTP/1.1 200 OK
   Content-Length: 0
@@ -137,7 +144,9 @@ wget --quiet --output-document - --server-response http://your-serving-layer:808
 ```
 
 ```bash
-wget --quiet --output-document - http://your-serving-layer:8080/recommend/17
+wget --quiet --output-document - \
+  http://your-serving-layer:8080/recommend/17
+...
 50,0.7749542842056966
 275,0.7373013861581563
 258,0.731818692628511

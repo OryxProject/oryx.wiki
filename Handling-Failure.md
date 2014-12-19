@@ -1,5 +1,3 @@
-_Work In Progress_
-
 Eventually, you'll want to stop one or more of the Layers running, or restart it. Or maybe
 a server decides to die. What happens then? What's the worst that can happen?
 

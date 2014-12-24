@@ -5,7 +5,7 @@ Requirements
 - A Hadoop cluster running the following components:
     - Apache Hadoop 2.5.0 or later
     - Apache Zookeeper 3.4.5 or later
-    - Apache Kafka 0.8.1.1 or later
+    - Apache Kafka 0.8.2 or later
     - Apache Spark 1.2.0 or later
     
 [CDH](http://www.cloudera.com/content/cloudera/en/products-and-services/cdh.html) 
@@ -56,8 +56,6 @@ kafka-topics --create --zookeeper your-zk:2181/kafka \
 kafka-console-consumer --zookeeper your-zk:2181/kafka \
   --topic test --from-beginning
 ```
-_If using the CLABS parcel, ignore a warning about being denied permission to create a 
-logs directory. It is a known issue in 1.0.0._
 
 In another console, take any text file (here `data.csv`) and send it to the topic:
 
@@ -68,8 +66,7 @@ cat data.csv | kafka-console-producer \
 
 You should see the contents of the text file echoed onto the other consumer's console soon thereafter.
 
-Delete the test topic when done. 
-_Note: this won't work until Kafka 0.8.2, and a CLABS distribution later than 1.0.0._
+Delete the test topic when done.
 
 ```bash
 kafka-topics --delete --zookeeper your-zk:2181/kafka --topic test

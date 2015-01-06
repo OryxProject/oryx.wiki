@@ -32,7 +32,7 @@ Collaborative filtering / Recommendation
 Classification / Regression
 ---------------------------
 
-* [`/classify`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/Classify.html)
+* [`/predict`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/Predict.html)
 * [`/classificationDistribution`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/ClassificationDistribution.html)
 * [`/train`](http://oryxproject.github.io/oryx/apidocs/com/cloudera/oryx/ml/serving/rdf/Train.html)
 

@@ -78,8 +78,12 @@ Configuring Kafka
 Oryx will use two Kafka topics for data transport. One carries input data to the batch and
 Speed Layer, and the other carries model updates from there on to the Serving Layer. The default
 names of these topics are "OryxInput" and "OryxUpdate" respectively. They need to be
-created before Oryx is started. Each should have one partition. Replication factor can be any
-value, but 3 is recommended
+created before Oryx is started. 
+
+Each can default to have one partition, but more can be configured if much higher read
+throughput is needed. `oryx.batch.streaming.receiver-parallelism` and 
+`oryx.speed.streaming.receiver-parallelism` should then be increased to match. 
+The example below shows 1 partition. Replication factor can be any value, but 3 is recommended.
 
 ```bash
 kafka-topics --create --zookeeper your-zk:2181/kafka \

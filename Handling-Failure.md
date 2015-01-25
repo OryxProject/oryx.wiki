@@ -41,9 +41,10 @@ the responsibility of dealing with failures during computation in the cluster an
 tasks.
 
 Spark Streaming's Kafka integration can in some cases recover from failure of the receiver
-that is reading from Kafka. However if the entire process dies and is restarted, it will 
-resume reading from the latest offset, as described above. This means data that arrived
-while no Speed Layer was running will not have produced any update. Also, data that arrives
+that is reading from Kafka. If the entire process dies and is restarted, and `oryx.id` has
+been set, then reading will be able to resume from the last offset recorded by Kafka.
+(Otherwise, it will resume reading from the latest offset. This means data that arrived
+while no Speed Layer was running will not have produced any update.) Also, data that arrives
 before the Speed Layer has a model is ignored too. It effectively adopts "at most once" 
 semantics.
 
@@ -72,7 +73,6 @@ and will simply produce a new set of state in a new directory when restarted.
 Previous state, if it exists, will have been completely written or not at all.
 
 The Batch Layer also currently adopts the same "at most once" semantics as the Speed Layer.
-Data is always read from the latest offset, at the moment. This is due to some limitations
-of the Spark Streaming and Kafka integration before 1.2.0, and may be improved in the future.
-This means that data that arrives while no Batch Layer is running is ignored.
-
+As above, if the entire process dies and is restarted, and `oryx.id` has
+been set, then reading will be able to resume from the last offset recorded by Kafka,
+and otherwise, it will resume reading from the latest offset.

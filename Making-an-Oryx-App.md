@@ -47,6 +47,27 @@ A minimal skeleton project can be found at [example/](/OryxProject/oryx/tree/mas
 Compile your code and create a JAR file containing only your implementation, and any supporting
 third-party code. With Maven, this happens with `mvn package`.
 
+Customizing an Oryx App
+=======================
+
+When deploying the prepackaged applications that come with Oryx, in some cases, it's possible
+to supply additional implementations to customize their behavior. For example, the ALS recommender
+application exposes a `com.cloudera.oryx.app.als.RescorerProvider` interface. 
+These app-specific API classes are found in module `oryx-app-api`. Implementations of 
+interfaces like these can be compiled, packaged and deployed in the same way described 
+here for stand-alone applications.
+
+```XML
+<dependencies>
+  <dependency>
+    <groupId>com.cloudera.oryx</groupId>
+    <artifactId>oryx-app-api</artifactId>
+    <scope>provided</scope>
+    <version>2.0.0-SNAPSHOT</version>
+  </dependency>
+</dependencies>
+```
+
 Deploying an App
 ================
 

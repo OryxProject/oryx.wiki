@@ -1,0 +1,47 @@
+# How To Release Oryx
+
+This will only be of interest to the project's maintainers!
+
+## Prerequisites
+
+This process requires that you have created a file called, for example, `private-settings.xml` which contains authentication credentials for pushing to the distribution repository. Example:
+
+```
+<?xml version="1.0"?>
+<settings>
+  <servers>
+    <server>
+      <id>oryx.repo</id>
+      <username>snapshots</username>
+      <password>...</password>
+    </server>
+    <server>
+      <id>oryx.snapshots.repo</id>
+      <username>snapshots</username>
+      <password>...</password>
+    </server>
+  </servers>
+</settings>
+```
+
+It also requires that you have the GPG key that is written into the project POM, and that you know its passphrase.
+
+## Release Steps
+
+1. Clone `master` from the repo:  
+`git clone https://github.com/OryxProject/oryx.git`
+
+1. If this is a fresh checkout, optionally configure your user name and email for use with git commits, if not already set globally:  
+`git config user.name "Your Name"`  
+`git config user.email "Your Email"`
+
+1. Double-check that tests pass and packaging succeeds first:  
+`mvn clean package`
+
+1. Check for problems or errors first with `-DdryRun`. Consider skipping the (lengthy) tests in these steps with `-DskipTests` if they've been run already. To avoid answering the same question many times, the release and new development versions can be supplied on the command line:  
+`mvn -Darguments="-DskipTests" -DdryRun -DreleaseVersion=... -DdevelopmentVersion=... release:prepare`
+
+1. Repeat the above without `-DdryRun`.
+
+1. Now perform the release. This will require the `gpg` passphrase for the GPG signing key specified in `pom.xml`:  
+`mvn -s private-settings.xml -Darguments="-DskipTests -Dgpg.passphrase=..." release:perform`

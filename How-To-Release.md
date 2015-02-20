@@ -1,8 +1,6 @@
-# How To Release Oryx
-
 This will only be of interest to the project's maintainers!
 
-## Prerequisites
+# Prerequisites
 
 This process requires that you have created a file called, for example, `private-settings.xml` which contains authentication credentials for pushing to the distribution repository. Example:
 
@@ -26,7 +24,7 @@ This process requires that you have created a file called, for example, `private
 
 It also requires that you have the GPG key that is written into the project POM, and that you know its passphrase.
 
-## Release Steps
+# Releasing Maven Artifacts
 
 1. Clone `master` from the repo:  
 `git clone https://github.com/OryxProject/oryx.git`
@@ -45,3 +43,23 @@ It also requires that you have the GPG key that is written into the project POM,
 
 1. Now perform the release. This will require the `gpg` passphrase for the GPG signing key specified in `pom.xml`:  
 `mvn -s private-settings.xml -Darguments="-DskipTests -Dgpg.passphrase=..." release:perform`
+
+# Releasing Binaries
+
+(coming)
+
+# Updating the Site
+
+1. Using the repo above, checkout the release tag: `git checkout -f tags/...`
+1. `mvn clean site:site site:stage`
+1. In another location, checkout the site branch into a new directory `oryx-gh-pages`:  
+`git clone -b gh-pages https://github.com/OryxProject/oryx.git oryx-gh-pages`  
+You may need to set `user.name` and `user.email` as above if it's a fresh clone.
+1. `rm -r .../oryx-gh-pages/*`
+1. `cp -r target/staging/* .../oryx-gh-pages/`
+1. `cd .../oryx-gh-pages`
+1. `git add -A .`
+1. `git commit -m "Update site for ..."`
+1. `git push origin gh-pages`
+1. In a minute, check your work at http://oryxproject.github.io/oryx/
+1. Optionally delete the repo cloned above if no longer needed.

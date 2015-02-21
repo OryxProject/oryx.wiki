@@ -1,7 +1,6 @@
-Running Oryx
-============
-
 _This is a temporary, manual process for distributing and running the binaries._
+
+# Running
 
 Download the [latest release](https://github.com/OryxProject/oryx/releases) of the Oryx Batch, Speed and Serving Layer, both `.jar` files and `.sh` scripts. Alternatively, build them from source (see [[Building-from-Source]]). 
 

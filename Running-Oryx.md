@@ -3,13 +3,12 @@ Running Oryx
 
 _This is a temporary, manual process for distributing and running the binaries._
 
-Build (see [[Building-from-Source]]) or otherwise obtain binaries for the Oryx Batch, Speed 
-and Serving Layer. Copy them to machines that are part of the Hadoop cluster. 
+Download the [latest release](https://github.com/OryxProject/oryx/releases) of the Oryx Batch, Speed and Serving Layer, both `.jar` files and `.sh` scripts. Alternatively, build them from source (see [[Building-from-Source]]). 
+
+Copy binaries and scripts to machines that are part of the Hadoop cluster. 
 They may be deployed on different machines, or on one for purposes of testing. 
 The Speed and Batch Layers should run on at most one machine, each. The Serving Layer 
 can run on many.
-
-Copy the scripts in `bin/` to the same directory as the binary on each machine.
 
 Create a configuration file for your application. You may start with the example in 
 [conf/als-example.conf](/OryxProject/oryx/blob/master/conf/als-example.conf). Modify 

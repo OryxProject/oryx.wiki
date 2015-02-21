@@ -37,7 +37,7 @@ In Maven, this would mean adding a dependency like:
     <groupId>com.cloudera.oryx</groupId>
     <artifactId>oryx-api</artifactId>
     <scope>provided</scope>
-    <version>2.0.0-SNAPSHOT</version>
+    <version>2.0.0</version>
   </dependency>
 </dependencies>
 ```
@@ -63,7 +63,7 @@ here for stand-alone applications.
     <groupId>com.cloudera.oryx</groupId>
     <artifactId>oryx-app-api</artifactId>
     <scope>provided</scope>
-    <version>2.0.0-SNAPSHOT</version>
+    <version>2.0.0</version>
   </dependency>
 </dependencies>
 ```

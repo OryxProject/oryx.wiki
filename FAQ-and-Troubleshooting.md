@@ -1,8 +1,6 @@
-Frequently Asked Questions
-==========================
+## Frequently Asked Questions
 
-Tests show errors, but still pass?
-----------------------------------
+### Tests show errors, but still pass?
 
 [This issue](https://github.com/OryxProject/oryx/issues/73) catalogs the problem. These seem
 to be ignorable errors that are attributable to the fact that a Zookeeper and Kafka process
@@ -11,7 +9,6 @@ does not seem sufficient.
 
 There is likely a better answer but exceptions shown in the issue above can be ignored.
 
-Troubleshooting
-===============
+## Troubleshooting
 
 _Coming soon._

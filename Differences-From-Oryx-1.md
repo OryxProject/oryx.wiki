@@ -26,6 +26,8 @@ designs, with batch, speed and serving layers
 | One monolithic "tier" for lambda architecture and apps | Three tiers: lambda,  ML, apps |
 | No app-level extensibility | Platform for building other lambda- and ML-based apps |
 | Two layers: Computation and Serving | Three layers: Batch, Speed and Serving |
+| Based on Crunch, MapReduce, HDFS, Tomcat | Based on HDFS, YARN, Spark (+ Streaming, MLlib), Kafka, Zookeeper, Tomcat |
+| 27K lines production code / 4K test | 10K lines production code / 7.5K test: simpler, better tested |
 
 ## Deployment
 

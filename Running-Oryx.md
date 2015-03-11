@@ -10,7 +10,7 @@ The Speed and Batch Layers should run on at most one machine, each. The Serving 
 can run on many.
 
 Create a configuration file for your application. You may start with the example in 
-[conf/als-example.conf](/OryxProject/oryx/blob/master/conf/als-example.conf). Modify 
+[conf/als-example.conf](/OryxProject/oryx/blob/master/app/conf/als-example.conf). Modify 
 host names, ports and directories. In particular, choose data and model directories on HDFS
 that exist and will be accessible to the user running Oryx binaries.
 

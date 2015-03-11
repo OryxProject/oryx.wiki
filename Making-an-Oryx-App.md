@@ -11,17 +11,17 @@ In each case, creating a custom Batch, Speed or Serving Layer app amounts to imp
 one Java interface or Scala trait. These interfaces/traits are found in the `oryx-api` module
 within the project.
 
-|         | Java                                                   |
-| -------:|:------------------------------------------------------ |
-| Batch   | `com.cloudera.oryx.lambda.BatchLayerUpdate`            |
-| Speed   | `com.cloudera.oryx.lambda.speed.SpeedModelManager`     |
-| Serving | `com.cloudera.oryx.lambda.serving.ServingModelManager` |
+|         | Java                                                |
+| -------:|:--------------------------------------------------- |
+| Batch   | `com.cloudera.oryx.api.batch.BatchLayerUpdate`      |
+| Speed   | `com.cloudera.oryx.api.speed.SpeedModelManager`     |
+| Serving | `com.cloudera.oryx.api.serving.ServingModelManager` |
 
-|         | Scala                                                       | 
-| -------:|:----------------------------------------------------------- | 
-| Batch   | `com.cloudera.oryx.lambda.ScalaBatchLayerUpdate`            |
-| Speed   | `com.cloudera.oryx.lambda.speed.ScalaSpeedModelManager`     |
-| Serving | `com.cloudera.oryx.lambda.serving.ScalaServingModelManager` |
+|         | Scala                                                    | 
+| -------:|:-------------------------------------------------------- | 
+| Batch   | `com.cloudera.oryx.api.batch.ScalaBatchLayerUpdate`      |
+| Speed   | `com.cloudera.oryx.api.speed.ScalaSpeedModelManager`     |
+| Serving | `com.cloudera.oryx.api.serving.ScalaServingModelManager` |
 
 Building an App
 ===============
@@ -42,7 +42,7 @@ In Maven, this would mean adding a dependency like:
 </dependencies>
 ```
 
-A minimal skeleton project can be found at [example/](/OryxProject/oryx/tree/master/example).
+A minimal skeleton project can be found at [example/](/OryxProject/oryx/tree/master/app/example).
 
 Compile your code and create a JAR file containing only your implementation, and any supporting
 third-party code. With Maven, this happens with `mvn package`.

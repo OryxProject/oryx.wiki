@@ -18,9 +18,9 @@ mvn -DskipTests package
 
 This will build the following binaries:
 
-- Batch Layer: `oryx-batch/target/oryx-batch-x.y.z.jar`
-- Speed Layer: `oryx-speed/target/oryx-speed-x.y.z.jar`
-- Serving Layer: `oryx-serving/target/oryx-serving-x.y.z.jar`
+- Batch Layer: `deploy/oryx-batch/target/oryx-batch-x.y.z.jar`
+- Speed Layer: `deploy/oryx-speed/target/oryx-speed-x.y.z.jar`
+- Serving Layer: `deploy/oryx-serving/target/oryx-serving-x.y.z.jar`
 
 ... where `x.y.z` is the current version string, like `2.0.0`.
 

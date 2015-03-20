@@ -1,4 +1,4 @@
-In broad terms, Oryx 2 is more extensible and scalabe, and built on more modern technology than Oryx 1, which began from a design 4 years old now. It is however, a more complex system to deploy and operate. This page highlights some key differences.
+In broad terms, Oryx 2 is more extensible and scalable, and built on more modern technology than Oryx 1, which began from a design 4 years old now. It is however, a more complex system to deploy and operate. This page highlights some key differences.
 
 # Oryx 2 Design Goals
 

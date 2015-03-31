@@ -6,7 +6,7 @@ Requirements
     - Apache Hadoop 2.5.0 or later
     - Apache Zookeeper 3.4.5 or later
     - Apache Kafka 0.8.2 or later
-    - Apache Spark 1.2.0 or later
+    - Apache Spark 1.3.0 or later
     
 [CDH](http://www.cloudera.com/content/cloudera/en/products-and-services/cdh.html) 
 5.3.0 and later meet these requirements, although any Hadoop distribution with these

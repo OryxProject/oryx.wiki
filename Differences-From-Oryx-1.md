@@ -33,7 +33,7 @@ designs, with batch, speed and serving layers
 
 | Oryx 1 | Oryx 2 |
 | ------ | ------ |
-| Requires Java 6, optionally core Hadoop 2.2+ (including "MR1") | Requires Java 7, core Hadoop 2.5+ (YARN, not "MR1") Spark 1.2+, Kafka 0.8.2+, Zookeeper 3.4.5+ |
+| Requires Java 6, optionally core Hadoop 2.2+ (including "MR1") | Requires Java 7, core Hadoop 2.5+ (YARN, not "MR1") Spark 1.3+, Kafka 0.8.2+, Zookeeper 3.4.5+ |
 | Supports local, non-Hadoop deployment  | No non-Hadoop deployment |
 | Supports MapReduce-based Hadoop deployment | Supports  only deployment with core Hadoop, YARN, Spark, Kafka |
 

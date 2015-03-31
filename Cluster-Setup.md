@@ -9,9 +9,11 @@ Requirements
     - Apache Spark 1.3.0 or later
     
 [CDH](http://www.cloudera.com/content/cloudera/en/products-and-services/cdh.html) 
-5.3.0 and later meet these requirements, although any Hadoop distribution with these
-components should work fine. While the rest of the instructions will refer to a CDH 5.3.0+ 
+5.4.0 and later meet these requirements, although any Hadoop distribution with these
+components should work fine. While the rest of the instructions will refer to a CDH 5.4.0+ 
 distribution, this is not a requirement.
+
+_Note that the "alpha 1" release requires only Spark 1.2.0, and thus works with CDH 5.3.0+_
     
 A single-node cluster can be sufficient, although running all of these components on one machine
 may require a reasonable amount of RAM.
